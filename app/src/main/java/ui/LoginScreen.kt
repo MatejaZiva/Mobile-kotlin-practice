@@ -16,7 +16,7 @@ import androidx.compose.material3.Button
 import androidx.compose.ui.platform.LocalContext
 
 @Composable
-    fun login ()
+    fun login (registerDugme: ()-> Unit)
     {
         val context = LocalContext.current
         var textInput by remember { mutableStateOf("")}
@@ -41,5 +41,12 @@ import androidx.compose.ui.platform.LocalContext
             {
                 Text("ja sam dugme")
             }
+            Button(
+                onClick = {registerDugme()}
+            )
+            {
+                Text("Idemo u register thingy")
+            }
+
         }
     }

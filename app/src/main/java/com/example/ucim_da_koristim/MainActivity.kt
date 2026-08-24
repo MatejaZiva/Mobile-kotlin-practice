@@ -14,9 +14,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import com.example.ucim_da_koristim.ui.theme.Ucim_da_koristimTheme
 import ui.login
+import ui.register
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -35,9 +37,17 @@ fun navGraph()
     val navHostController = rememberNavController()
 
     NavHost(navController = navHostController, startDestination = "login"){
-        composable("login"){
-            login()
+        composable(route = "login"){
+            login( registerDugme = {
+                navHostController.navigate("register")
+            })
             Text("Ja pisem u Kotlin")
+
+        }
+
+        composable (route = "register" ){
+            register()
+            Text("Ja sam sad u register")
         }
 
     }
