@@ -12,6 +12,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.example.ucim_da_koristim.ui.theme.Ucim_da_koristimTheme
 import ui.login
 
@@ -20,17 +23,24 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            navHost()
+            navGraph()
         }
     }
 }
 
 
 @Composable
-fun navHost()
+fun navGraph()
 {
-    Text("Ja pisem uKotlin")
-    login()
+    val navHostController = rememberNavController()
+
+    NavHost(navController = navHostController, startDestination = "login"){
+        composable("login"){
+            login()
+            Text("Ja pisem u Kotlin")
+        }
+
+    }
 }
 
 //@Composable
